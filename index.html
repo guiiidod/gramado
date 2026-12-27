@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gramado e Canela 2026</title>
+<meta name="claude:search" content="Roteiro de viagem em formato de aplicativo para cinco dias em Gramado e Canela no fim de ano, com linha do tempo de cada dia, fichas dos passeios com fotos e links de mapa, reservas, pendências e checklist de mala. Navegação por abas fixas embaixo, em vermelho natalino, verde-pinheiro e dourado. É um guia de viagem, itinerário ou travel app.">
+<meta name="theme-color" content="#a3122a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Plano: casca de app em uma coluna (até 760px), uma view por hash, barra de abas fixa; vermelho Natal Luz domina, verde-pinheiro apoia, dourado de luzinha como destaque */
+:root{color-scheme:light dark;--red:#a3122a;--red2:#7d0c1f;--pine:light-dark(#0f3a2c,#123f31);--gold:#f0b429;--bg:light-dark(#ffffff,#141012);--card:light-dark(#f4f1ee,#221b1e);--ink:light-dark(#1d1416,#f6efe9);--soft:light-dark(#5f5357,#c9bcb6);--line:light-dark(#e6dfda,#372d31);--fd:"Rubik",system-ui,sans-serif;--fb:"Nunito Sans",system-ui,sans-serif;--nav:66px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px) + 12px)}
+img{display:block;max-width:100%}a{color:inherit}
+h1,h2,h3{font-family:var(--fd);line-height:1.05;margin:0}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+.kick{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 4px}
+.ph{background:linear-gradient(135deg,var(--red),var(--pine))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.view{display:none}.view:target,.view:has(:target){display:block}
+body:not(:has(.view:target,.view :target)) #inicio{display:block}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--red);color:#fff;min-height:min(78vh,620px);display:flex;align-items:flex-end;overflow:hidden}
+.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,4,14,.1) 20%,rgba(60,4,14,.88) 100%)}
+.herotxt{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 20px 28px}
+.herotxt .kick{color:var(--gold)}
+.hero h1{font-size:clamp(40px,11vw,64px);font-weight:800}
+.hero h1 span{color:var(--gold)}
+.sub{margin:10px 0 18px;font-size:17px;opacity:.95}
+.count{display:inline-flex;gap:14px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 16px}
+.count div{text-align:center}.count b{display:block;font:700 24px var(--fd)}.count span{font-size:12px;opacity:.85}
+.now{background:var(--pine);color:#fff;border-radius:18px;padding:16px 18px;margin:-18px 0 0;position:relative;z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.now .lbl{margin:0;font-size:13px;color:var(--gold);font-weight:700}
+.now .nt{margin:4px 0 0;font-size:17px}.now .nt b{display:block;font:700 15px var(--fd);opacity:.85}
+.now a{color:var(--gold);font-weight:700}
+#inicio h2{font-size:24px;margin:28px 0 12px}
+.dchips{display:grid;gap:8px}
+.dchip{display:grid;grid-template-columns:44px 56px 1fr;align-items:center;gap:8px;text-decoration:none;background:var(--card);border-radius:14px;padding:12px 14px;min-height:52px}
+.dchip b{font:700 15px var(--fd);color:var(--red)}.dchip span{font-weight:700}.dchip i{font-style:normal;color:var(--soft)}
+.dchip.today{background:var(--red);color:#fff}.dchip.today b,.dchip.today i{color:#fff}
+.hls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hl{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;text-decoration:none;color:#fff;background:var(--pine)}
+.hl img,.hl .ph{width:100%;height:100%;object-fit:cover}
+.hl span{position:absolute;inset:auto 0 0;padding:28px 10px 10px;font:700 14px/1.15 var(--fd);background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 8px}
+.facts div{border-top:3px solid var(--red);padding-top:8px}.facts b{display:block;font:800 22px var(--fd)}.facts span{color:var(--soft);font-size:14px}
+@media(max-width:520px){.hls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<section class="view" id="inicio">
+ <header class="hero">
+  <img class="heroimg" src="img/capa.jpg" alt="Luzes do Natal Luz em Gramado">
+  <div class="herotxt">
+   <p class="kick">Natal Luz · Serra Gaúcha</p>
+   <h1>Gramado <span>&amp;</span> Canela</h1>
+   <p class="sub">28 de dezembro a 1º de janeiro · 5 adultos e 1 criança</p>
+   <div class="count" id="count"><b>Faltam poucos dias</b></div>
+  </div>
+ </header>
+ <div class="wrap">
+  <div class="now" id="now">
+   <p class="lbl">Primeiro compromisso</p>
+   <p class="nt"><b>Seg 28/12 · 14:25</b> Voo Gol CGH → Caxias do Sul</p>
+  </div>
+  <h2>Os cinco dias</h2>
+  <div class="dchips"><a class="dchip" href="#d28"><b>Seg</b><span>28/12</span><i>Chegada e primeiras luzes</i></a><a class="dchip" href="#d29"><b>Ter</b><span>29/12</span><i>Neve, miniaturas e Noite Gaúcha</i></a><a class="dchip" href="#d30"><b>Qua</b><span>30/12</span><i>Trem do Vinho</i></a><a class="dchip" href="#d31"><b>Qui</b><span>31/12</span><i>Canela, desfile e Réveillon</i></a><a class="dchip" href="#d01"><b>Sex</b><span>01/01</span><i>Feliz 2027 e volta</i></a></div>
+  <h2>Destaques</h2>
+  <div class="hls"><a class="hl" href="#p-desfile"><img class="" src="img/desfile.jpg" alt="Grande Desfile de Natal"><span>Grande Desfile de Natal</span></a><a class="hl" href="#p-garfo"><img class="" src="img/garfo-show.jpg" alt="Garfo e Bombacha – Noite Gaúcha"><span>Garfo e Bombacha – Noite Gaúcha</span></a><a class="hl" href="#p-trem"><img class="" src="img/loco.jpg" alt="Maria Fumaça – Tour Uva e Vinho"><span>Maria Fumaça – Tour Uva e Vinho</span></a><a class="hl" href="#p-reveillon"><img class="" src="img/capa.jpg" alt="Réveillon em Gramado"><span>Réveillon em Gramado</span></a><a class="hl" href="#p-caradimau"><img class="" src="img/caradimau.jpg" alt="Pizzaria Cara de Mau"><span>Pizzaria Cara de Mau</span></a><a class="hl" href="#p-snowland"><img class="" src="img/snowland.jpg" alt="Snowland"><span>Snowland</span></a></div>
+  <div class="facts">
+   <div><b>4</b><span>noites</span></div>
+   <div><b>11</b><span>passeios</span></div>
+   <div><b>13–27 °C</b><span>clima típico</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.vt{font-size:clamp(32px,8vw,44px);font-weight:800;margin:calc(24px + env(safe-area-inset-top)) 0 14px;color:var(--red)}
+.dtabs{display:flex;gap:8px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;margin-bottom:6px}
+.dtabs a{flex:none;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;min-height:40px;display:flex;align-items:center;gap:5px;background:var(--bg)}
+.dtabs a.on{background:var(--red);border-color:var(--red);color:#fff}
+.day{margin:8px 0 34px;scroll-margin-top:64px}
+.dhead{position:relative;border-radius:20px;overflow:hidden;background:var(--pine);color:#fff;min-height:220px;display:flex;align-items:flex-end}
+.dimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dhead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(10,30,22,.9))}
+.dtxt{position:relative;z-index:1;padding:18px}.dtxt .kick{color:var(--gold)}.dtxt h3{font-size:28px}.dtxt p{margin:6px 0 0}
+.tl{list-style:none;margin:14px 0 0;padding:0}
+.it{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);position:relative}
+.it time{font:700 16px var(--fd);color:var(--red)}
+.it b{font-size:17px}.it p{margin:2px 0 0;color:var(--soft)}
+.it.now-on{background:var(--card);border-radius:12px;padding-inline:10px;margin-inline:-10px}
+.it.past{opacity:.55}
+.more{color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap}
+.dnav{display:flex;justify-content:space-between;margin-top:14px}
+.dnav a{font-weight:700;text-decoration:none;color:var(--red);padding:10px 0}
+</style>
+
+<section class="view" id="dias">
+ <div class="wrap"><h1 class="vt">Dia a dia</h1><nav class="dtabs scroll"><a href="#d28">Seg <b>28/12</b></a><a href="#d29">Ter <b>29/12</b></a><a href="#d30">Qua <b>30/12</b></a><a href="#d31">Qui <b>31/12</b></a><a href="#d01">Sex <b>01/01</b></a></nav>
+  <article class="day" id="d28" data-d="2026-12-28">
+   <div class="dhead"><img class="dimg" src="img/portico.jpg" alt="Chegada e primeiras luzes">
+    <div class="dtxt"><p class="kick">Dia 1 · Seg 28/12</p><h3>Chegada e primeiras luzes</h3><p>Voo para Caxias, check-in e a primeira noite no centro iluminado.</p></div></div>
+   <ol class="tl"><li class="it" data-t="2026-12-28T08:45"><time>08:45</time><div><b>Saída de casa (2 carros)</b><p>Cerca de 2h pela Bandeirantes, com folga para o trânsito do fim de ano. Fazer o check-in online da Gol antes de sair.</p></div></li><li class="it" data-t="2026-12-28T10:45"><time>10:45</time><div><b>Estacionamento Mobiciti CGH</b><p>Av. Washington Luís, 7023, em frente ao aeroporto. Reserva confirmada: mostrar a mensagem da reserva na entrada. Vistoria dos 2 carros e traslado gratuito de 3 min (sem horário fixo). Guardar o ticket.</p></div></li><li class="it" data-t="2026-12-28T11:15"><time>11:15</time><div><b>Terminal de Congonhas e raio-x</b><p>Só bagagem de mão: direto para a inspeção de segurança com o cartão de embarque no celular.</p></div></li><li class="it" data-t="2026-12-28T11:45"><time>11:45</time><div><b>Sala VIP Ambaar Club</b><p>Lado ar, em frente ao Portão 8 (voos domésticos). Acesso para os 6: apresentar o cartão de embarque e o código de acesso. Permanência de até 3h.</p></div></li><li class="it" data-t="2026-12-28T13:30"><time>13:30</time><div><b>Sair da sala VIP para o portão</b><p>Embarque das 13h40 às 14h05 (fim do embarque). Conferir o portão no painel da sala e no cartão de embarque.</p></div></li><li class="it" data-t="2026-12-28T14:25"><time>14:25</time><div><b>Voo Gol G3 1244 CGH → Caxias do Sul</b><p>Chegada às 16:00 no aeroporto Hugo Cantergiani (CXJ). Tarifa só com bagagem de mão. <a class="more" href="#reservas">Ver reserva →</a></p></div></li><li class="it" data-t="2026-12-28T16:00"><time>16:00</time><div><b>Transfer H Turismo até Gramado</b><p>Motorista espera no desembarque. Spin com reboque para as malas, parada para lanche e fotos no Pórtico de Gramado, e parada no cofre das chaves.</p></div></li><li class="it" data-t="2026-12-28T18:15"><time>18:15</time><div><b>Retirada das chaves no cofre</b><p>Em frente à imobiliária, na Av. Borges de Medeiros (Centro). A senha chega pelo anfitrião no dia; funciona mesmo depois das 18h. <a class="more" href="#reservas">Ver reserva →</a></p></div></li><li class="it" data-t="2026-12-28T18:30"><time>18:30</time><div><b>Check-in no apartamento</b><p>3 quartos e 5 camas. Wi-fi e instruções no link de check-in do anfitrião. <a class="more" href="#reservas">Ver reserva →</a></p></div></li><li class="it" data-t="2026-12-28T19:30"><time>19:30</time><div><b>Passeio a pé pelo centro</b><p>Rua Coberta e Av. Borges de Medeiros com a decoração do Natal Luz. <a class="more" href="#p-centro">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-28T21:30"><time>21:30</time><div><b>Pizzaria Cara de Mau</b><p>Reserva feita. Rodízio temático com piratas e show. Chegue uns 15 min antes. <a class="more" href="#p-caradimau">Ver passeio →</a></p></div></li></ol>
+   <div class="dnav"><span></span><a href="#d29">Ter 29/12 →</a></div>
+  </article>
+  <article class="day" id="d29" data-d="2026-12-29">
+   <div class="dhead"><img class="dimg" src="img/snowland.jpg" alt="Neve, miniaturas e Noite Gaúcha">
+    <div class="dtxt"><p class="kick">Dia 2 · Ter 29/12</p><h3>Neve, miniaturas e Noite Gaúcha</h3><p>Manhã no gelo, tarde no Mini Mundo e a noite com o show gaúcho em Canela.</p></div></div>
+   <ol class="tl"><li class="it" data-t="2026-12-29T09:30"><time>09:30</time><div><b>Saída para o Snowland</b><p>O parque fica fora do centro, na estrada para Nova Petrópolis.</p></div></li><li class="it" data-t="2026-12-29T10:00"><time>10:00</time><div><b>Snowland</b><p>Neve de verdade o ano todo. A roupa de neve (botas, calça, jaqueta e luvas) está inclusa. <a class="more" href="#p-snowland">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-29T13:30"><time>13:30</time><div><b>Almoço</b><p>Leve, porque a noite é de buffet.</p></div></li><li class="it" data-t="2026-12-29T15:00"><time>15:00</time><div><b>Mini Mundo</b><p>Cidade em miniatura ao ar livre. Cerca de 1h30 de visita. <a class="more" href="#p-minimundo">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-29T17:00"><time>17:00</time><div><b>Descanso no apartamento</b></div></li><li class="it" data-t="2026-12-29T19:30"><time>19:30</time><div><b>Busca no apartamento (transfer da casa)</b><p>Reserva com transfer incluído. O horário exato de busca chega pelo WhatsApp depois das 15h. <a class="more" href="#p-garfo">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-29T20:00"><time>20:00</time><div><b>Jantar na Garfo e Bombacha</b><p>Costela assada no fogo de chão e buffet gaúcho. <a class="more" href="#p-garfo">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-29T21:30"><time>21:30</time><div><b>Show da Noite Gaúcha</b><p>Música ao vivo, chula, boleadeiras e fandango. <a class="more" href="#p-garfo">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-29T23:00"><time>23:00</time><div><b>Volta para Gramado</b></div></li></ol>
+   <div class="dnav"><a href="#d28">← Seg 28/12</a><a href="#d30">Qua 30/12 →</a></div>
+  </article>
+  <article class="day" id="d30" data-d="2026-12-30">
+   <div class="dhead"><img class="dimg" src="img/loco.jpg" alt="Trem do Vinho">
+    <div class="dtxt"><p class="kick">Dia 3 · Qua 30/12</p><h3>Trem do Vinho</h3><p>Dia inteiro com a G.A Turismo: Maria Fumaça, Epopeia Italiana, vinícola e almoço típico.</p></div></div>
+   <ol class="tl"><li class="it" data-t="2026-12-30T06:00"><time>06:00</time><div><b>Busca no apartamento</b><p>Passeio comprado. Saída a partir das 6h; a G.A confirma o horário exato. <a class="more" href="#p-trem">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-30T08:00"><time>Manhã</time><div><b>Nova Petrópolis e Bento Gonçalves</b><p>Paradas nas malharias e na Tramontina pelo caminho. A ordem do dia é definida pela agência.</p></div></li><li class="it" data-t="2026-12-30T11:00"><time>Dia</time><div><b>Maria Fumaça e Parque Epopeia Italiana</b><p>Trem a vapor entre Bento Gonçalves, Garibaldi e Carlos Barbosa, com música e degustação. <a class="more" href="#p-trem">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-30T13:00"><time>Dia</time><div><b>Almoço típico, vinícola e queijaria</b><p>Bebidas do almoço à parte. Taxa de enoturismo de R$ 35 por adulto.</p></div></li><li class="it" data-t="2026-12-30T19:00"><time>19:00</time><div><b>Volta a Gramado</b><p>Retorno previsto entre 19h e 22h.</p></div></li></ol>
+   <div class="dnav"><a href="#d29">← Ter 29/12</a><a href="#d31">Qui 31/12 →</a></div>
+  </article>
+  <article class="day" id="d31" data-d="2026-12-31">
+   <div class="dhead"><img class="dimg" src="img/catedral.jpg" alt="Canela, desfile e Réveillon">
+    <div class="dtxt"><p class="kick">Dia 4 · Qui 31/12</p><h3>Canela, desfile e Réveillon</h3><p>Canela de dia, Grande Desfile de Natal às 20h e a virada no centro de Gramado.</p></div></div>
+   <ol class="tl"><li class="it" data-t="2026-12-31T09:00"><time>09:00</time><div><b>Saída para Canela</b><p>Spin privativa da H Turismo com motorista à disposição das 9h às 18h. Busca no apartamento.</p></div></li><li class="it" data-t="2026-12-31T09:30"><time>09:30</time><div><b>Skyglass Canela</b><p>Plataforma de vidro sobre o Vale da Ferradura. Abusado para 4: Guilherme, Estéfane, Cristina e Carlos. <a class="more" href="#p-skyglass">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-31T11:30"><time>11:30</time><div><b>Parque do Caracol</b><p>Cascata de 131 m, mirante e Observatório Panorâmico. Fica na mesma região do Skyglass. <a class="more" href="#p-caracol">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-31T13:00"><time>13:00</time><div><b>Almoço no centro de Canela</b><p>Restaurante à escolha da família.</p></div></li><li class="it" data-t="2026-12-31T14:30"><time>14:30</time><div><b>Catedral de Pedra</b><p>No centro de Canela, entrada gratuita. <a class="more" href="#p-catedral">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-31T15:30"><time>15:30</time><div><b>Volta para Gramado e descanso</b><p>Descansar antes da noite longa. Já sair de roupa da virada para o desfile.</p></div></li><li class="it" data-t="2026-12-31T19:20"><time>19:20</time><div><b>Saída para o Expogramado</b><p>Na Av. Borges de Medeiros. Na noite de Réveillon, o trânsito no centro pode estar fechado.</p></div></li><li class="it" data-t="2026-12-31T20:00"><time>20:00</time><div><b>Grande Desfile de Natal</b><p>Cadeiras D, fila D, assentos 313 a 318 (lado a lado). Cerca de 1 hora de espetáculo. <a class="more" href="#p-desfile">Ver passeio →</a></p></div></li><li class="it" data-t="2026-12-31T21:15"><time>21:15</time><div><b>Caminhada até a Rua Coberta</b><p>Seguir pela Av. Borges de Medeiros até o centro.</p></div></li><li class="it" data-t="2026-12-31T22:30"><time>22:30</time><div><b>Réveillon na Rua Coberta</b><p>Shows gratuitos no centro, sem ingresso. <a class="more" href="#p-reveillon">Ver passeio →</a></p></div></li><li class="it" data-t="2027-01-01T00:00"><time>00:00</time><div><b>Queima de fogos</b><p>Feliz 2027! <a class="more" href="#p-reveillon">Ver passeio →</a></p></div></li></ol>
+   <div class="dnav"><a href="#d30">← Qua 30/12</a><a href="#d01">Sex 01/01 →</a></div>
+  </article>
+  <article class="day" id="d01" data-d="2027-01-01">
+   <div class="dhead"><img class="dimg" src="img/chocolate.jpg" alt="Feliz 2027 e volta">
+    <div class="dtxt"><p class="kick">Dia 5 · Sex 01/01</p><h3>Feliz 2027 e volta</h3><p>Manhã sem pressa, chocolate para levar e voo no fim da tarde.</p></div></div>
+   <ol class="tl"><li class="it" data-t="2027-01-01T10:00"><time>10:00</time><div><b>Café e última volta no centro</b><p>Rua Torta, Igreja São Pedro e chocolaterias. Feriado: lojas podem abrir mais tarde. <a class="more" href="#p-centro">Ver passeio →</a></p></div></li><li class="it" data-t="2027-01-01T11:00"><time>11:00</time><div><b>Check-out</b><p>Confira o horário de saída no Airbnb. <a class="more" href="#reservas">Ver reserva →</a></p></div></li><li class="it" data-t="2027-01-01T13:30"><time>13:30</time><div><b>Busca do transfer H Turismo</b><p>No apartamento, rumo ao aeroporto de Caxias do Sul. Saída antecipada por causa do movimento do feriado.</p></div></li><li class="it" data-t="2027-01-01T16:40"><time>16:40</time><div><b>Voo Gol G3 1245 Caxias → CGH</b><p>Novo horário (antes 16:50). Chegada em Congonhas às 18:20. <a class="more" href="#reservas">Ver reserva →</a></p></div></li><li class="it" data-t="2027-01-01T18:40"><time>18:40</time><div><b>Traslado ao Mobiciti e volta para casa</b><p>Já com as malas, ir ao ponto de encontro (check-in da LATAM) e só então ligar pedindo o traslado: (11) 5093-9588 ou (11) 3969-2719. Ter o ticket do estacionamento em mãos. Na saída, mostrar a mensagem da reserva no caixa (R$ 400 pelos 2 carros) e conferir os carros antes de sair. Cerca de 2h até em casa.</p></div></li></ol>
+   <div class="dnav"><a href="#d31">← Qui 31/12</a><span></span></div>
+  </article></div>
+</section>
+
+<style>
+.pgrid{display:grid;gap:18px}
+.pc{background:var(--card);border-radius:20px;overflow:hidden;scroll-margin-top:64px}
+.pc:target{outline:3px solid var(--gold);outline-offset:2px}
+.pimg{width:100%;aspect-ratio:16/9;object-fit:cover}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gi{flex:0 0 100%;scroll-snap-align:start}
+.gn{margin:6px 18px 0;font-size:13px;color:var(--soft)}
+.pbody{padding:16px 18px 20px}.pbody h3{font-size:26px;margin-bottom:8px}.pbody>p{margin:10px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+.tag.ok{background:var(--pine);color:#fff}.tag.pend{background:var(--gold);color:#2a1d00}.tag.info{border:1px solid var(--line)}
+.tips{margin:8px 0;padding-left:20px}.tips li{margin:4px 0}
+.where{color:var(--soft);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.btn.alt{background:transparent;color:var(--red);border:2px solid var(--red)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;margin-top:4px}
+</style>
+
+<section class="view" id="passeios">
+ <div class="wrap"><h1 class="vt">Passeios</h1><nav class="dtabs scroll"><a href="#p-caradimau">Pizzaria Cara de Mau</a><a href="#p-snowland">Snowland</a><a href="#p-minimundo">Mini Mundo</a><a href="#p-desfile">Grande Desfile de Natal</a><a href="#p-skyglass">Skyglass Canela</a><a href="#p-caracol">Parque do Caracol</a><a href="#p-catedral">Catedral de Pedra</a><a href="#p-garfo">Garfo e Bombacha – Noite Gaúcha</a><a href="#p-trem">Maria Fumaça – Tour Uva e Vinho</a><a href="#p-reveillon">Réveillon em Gramado</a><a href="#p-centro">Centro de Gramado</a></nav><div class="pgrid">
+  <article class="pc" id="p-caradimau">
+   <img class="pimg" src="img/caradimau.jpg" alt="Pizzaria Cara de Mau">
+   <div class="pbody">
+    <p class="kick">Seg 28/12 · 21:30</p>
+    <h3>Pizzaria Cara de Mau</h3>
+    <span class="tag ok">Reservado</span>
+    <p>Rodízio de pizzas no universo dos piratas: garçons caracterizados, música e apresentações entre as rodadas. A casa tem duas unidades, o Navio e o Porto, com o mesmo rodízio e ambientações diferentes.</p>
+    <ul class="tips"><li>Confira no voucher qual unidade foi reservada.</li><li>Bebidas e taxa de serviço são cobradas à parte.</li><li>Chegue uns 15 min antes da sessão.</li></ul>
+    <p class="where">R. Cel. João Corrêa, 394 · Gramado</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pizzaria%20Cara%20de%20Mau%20Gramado" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn alt" href="https://www.google.com/search?tbm=isch&amp;q=Pizzaria+Cara+de+Mau+Gramado" target="_blank" rel="noopener">Mais fotos</a></div>
+   </div>
+  </article>
+  <article class="pc" id="p-snowland">
+   <img class="pimg" src="img/snowland.jpg" alt="Snowland">
+   <div class="pbody">
+    <p class="kick">Ter 29/12 · 10:00</p>
+    <h3>Snowland</h3>
+    <span class="tag pend">Confira os ingressos</span>
+    <p>Parque de neve coberto, com montanha de neve, tobogãs, patinação no gelo e uma vila alpina. Dá para ficar o tempo que quiser no dia do ingresso.</p>
+    <ul class="tips"><li>A roupa de neve está inclusa: botas, calça, jaqueta e luvas.</li><li>Leve meias grossas e uma muda de roupa seca.</li><li>Esqui, snowboard e comida são à parte.</li></ul>
+    <p class="where">Estrada Gramado–Nova Petrópolis</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Snowland%20Gramado" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn alt" href="https://www.google.com/search?tbm=isch&amp;q=Snowland+Gramado" target="_blank" rel="noopener">Mais fotos</a></div>
+   </div>
+  </article>
+  <article class="pc" id="p-minimundo">
+   <img class="pimg" src="img/minimundo.jpg" alt="Mini Mundo">
+   <div class="pbody">
+    <p class="kick">Ter 29/12 · 15:00</p>
+    <h3>Mini Mundo</h3>
+    <span class="tag pend">Confira os ingressos</span>
+    <p>Parque ao ar livre com réplicas em miniatura de construções do Brasil e do mundo, trenzinho e cenários cheios de detalhe. Um dos clássicos de Gramado, com 43 anos de história.</p>
+    <ul class="tips"><li>Cerca de 1h30 de visita.</li><li>Bom para a criança e sem esforço para a avó: caminho plano.</li></ul>
+    <p class="where">R. Horácio Cardoso, 291 · Gramado</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Mini%20Mundo%20Gramado" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn alt" href="https://www.google.com/search?tbm=isch&amp;q=Mini+Mundo+Gramado" target="_blank" rel="noopener">Mais fotos</a></div>
+   </div>
+  </article>
+  <article class="pc" id="p-desfile">
+   <div class="gal"><div class="gi"><img class="pimg" src="img/desfile.jpg" alt="Grande Desfile de Natal"></div><div class="gi"><img class="pimg" src="img/desfile-b.jpg" alt="Grande Desfile de Natal"></div><div class="gi"><img class="pimg" src="img/desfile-c.jpg" alt="Grande Desfile de Natal"></div></div><p class="gn">3 fotos · deslize para o lado</p>
+   <div class="pbody">
+    <p class="kick">Qui 31/12 · 20:00</p>
+    <h3>Grande Desfile de Natal</h3>
+    <span class="tag ok">Comprado</span>
+    <p>O espetáculo mais tradicional do Natal Luz, agora em área coberta no Expogramado: carros alegóricos, música, mais de 400 personagens, neve cenográfica e a chegada do Papai Noel.</p>
+    <ul class="tips"><li>Setor Cadeiras D, fila D, assentos 313 a 318: os 6 juntos.</li><li>Leve documento com foto: os ingressos de estudante, idoso e menor de 15 anos são meia-entrada e podem ser conferidos na entrada (estudante leva a carteirinha).</li><li>Chegue uns 40 min antes, com o PDF dos ingressos no celular (cada QR code vale uma vez).</li><li>Duração de cerca de 1 hora; dá tempo de chegar à Rua Coberta para a virada.</li></ul>
+    <p class="where">Expogramado · Av. Borges de Medeiros, 4111</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Expogramado%20Gramado" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn alt" href="https://www.google.com/search?tbm=isch&amp;q=Expogramado+Gramado" target="_blank" rel="noopener">Mais fotos</a></div>
+   </div>
+  </article>
+  <article class="pc" id="p-skyglass">
+   <img class="pimg" src="img/ferradura.jpg" alt="Skyglass Canela">
+   <div class="pbody">
+    <p class="kick">Qui 31/12 · 09:30</p>
+    <h3>Skyglass Canela</h3>
+    <span class="tag ok">Comprado</span>
+    <p>Na foto, o Vale da Ferradura, que é a vista da plataforma. O Skyglass é a primeira plataforma de aço e vidro da América Latina: 35 m projetados sobre o Vale da Ferradura, a 360 m de altura sobre o Rio Caí. O Abusado, monotrilho suspenso, é opcional.</p>
+    <ul class="tips"><li>Abusado para 4: Guilherme, Estéfane, Cristina e Carlos. Lindaura e Miguel ficam só na plataforma.</li><li>Compra online é mais barata que na bilheteria e evita fila.</li><li>Chegue na abertura (9h30): a fila cresce depois das 11h.</li></ul>
+    <p class="where">Vale da Ferradura · Canela</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Skyglass%20Canela" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn alt" href="https://www.google.com/search?tbm=isch&amp;q=Skyglass+Canela" target="_blank" rel="noopener">Mais fotos</a></div>
+   </div>
+  </article>
+  <article class="pc" id="p-caracol">
+   <img class="pimg" src="img/caracol.jpg" alt="Parque do Caracol">
+   <div class="pbody">
+    <p class="kick">Qui 31/12 · 11:30</p>
+    <h3>Parque do Caracol</h3>
+    <span class="tag ok">Comprado</span>
+    <p>Parque estadual com a Cascata do Caracol, queda d&#x27;água de 131 m cercada de mata de araucárias. Fica no mesmo caminho do Skyglass.</p>
+    <ul class="tips"><li>Ingresso com acesso ao mirante da cascata e ao Observatório Panorâmico.</li><li>Os mirantes do alto não exigem descer a escadaria.</li><li>A escadaria até a base é longa: opcional.</li></ul>
+    <p class="where">Estrada do Caracol · Canela</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Parque%20do%20Caracol%20Canela" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn alt" href="https://www.google.com/search?tbm=isch&amp;q=Parque+do+Caracol+Canela" target="_blank" rel="noopener">Mais fotos</a></div>
+   </div>
+  </article>
+  <article class="pc" id="p-catedral">
+   <img class="pimg" src="img/catedral.jpg" alt="Catedral de Pedra">
+   <div class="pbody">
+    <p class="kick">Qui 31/12 · 14:30</p>
+    <h3>Catedral de Pedra</h3>
+    <span class="tag info">Entrada gratuita</span>
+    <p>Igreja em estilo gótico inglês feita de basalto, cartão-postal de Canela, com a praça em frente.</p>
+    <ul class="tips"><li>Fim de tarde rende as melhores fotos.</li></ul>
+    <p class="where">Centro de Canela</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Catedral%20de%20Pedra%20Canela" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn alt" href="https://www.google.com/search?tbm=isch&amp;q=Catedral+de+Pedra+Canela" target="_blank" rel="noopener">Mais fotos</a></div>
+   </div>
+  </article>
+  <article class="pc" id="p-garfo">
+   <div class="gal"><div class="gi"><img class="pimg" src="img/garfo-show.jpg" alt="Garfo e Bombacha – Noite Gaúcha"></div><div class="gi"><img class="pimg" src="img/garfo.jpg" alt="Garfo e Bombacha – Noite Gaúcha"></div><div class="gi"><img class="pimg" src="img/garfo-b.jpg" alt="Garfo e Bombacha – Noite Gaúcha"></div><div class="gi"><img class="pimg" src="img/garfo-c.jpg" alt="Garfo e Bombacha – Noite Gaúcha"></div></div><p class="gn">4 fotos · deslize para o lado</p>
+   <div class="pbody">
+    <p class="kick">Ter 29/12 · a partir das 20:00</p>
+    <h3>Garfo e Bombacha – Noite Gaúcha</h3>
+    <span class="tag ok">Reservado</span>
+    <p>Churrascaria tradicional com rodízio em buffet e show de música e danças gaúchas (chula, boleadeiras, fandango) a partir das 21h30.</p>
+    <ul class="tips"><li>Noite Gaúcha só às terças, quintas e sábados; em 31/12 vira Réveillon Gaúcho.</li><li>Reserva paga: 5 adultos e 1 criança, com jantar, show e transfer. Leve o voucher (código ou QR code) no celular.</li><li>O titular do cartão da compra precisa ir junto, com documento com foto e o cartão usado.</li><li>Remarcação só com 48 h de antecedência; contato pelo WhatsApp (54) 98129-5587.</li><li>Transfer da casa incluído na reserva; o horário de busca chega por WhatsApp depois das 15h do dia.</li><li>Reservas em feriados não têm reembolso, só troca de data.</li></ul>
+    <p class="where">ERS-466, 5495 · Caracol · Canela</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Churrascaria%20Garfo%20e%20Bombacha%20Canela" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn alt" href="https://www.google.com/search?tbm=isch&amp;q=Churrascaria+Garfo+e+Bombacha+Canela" target="_blank" rel="noopener">Mais fotos</a></div>
+   </div>
+  </article>
+  <article class="pc" id="p-trem">
+   <div class="gal"><div class="gi"><img class="pimg" src="img/loco.jpg" alt="Maria Fumaça – Tour Uva e Vinho"></div><div class="gi"><img class="pimg" src="img/estacao.jpg" alt="Maria Fumaça – Tour Uva e Vinho"></div><div class="gi"><img class="pimg" src="img/trem.jpg" alt="Maria Fumaça – Tour Uva e Vinho"></div></div><p class="gn">3 fotos · deslize para o lado</p>
+   <div class="pbody">
+    <p class="kick">Qua 30/12 · dia inteiro</p>
+    <h3>Maria Fumaça – Tour Uva e Vinho</h3>
+    <span class="tag ok">Comprado</span>
+    <p>Pacote da G.A Turismo vendido pelo Laçador de Ofertas: transporte de ida e volta, Maria Fumaça entre Bento Gonçalves, Garibaldi e Carlos Barbosa, Parque Epopeia Italiana, vinícola, queijaria, almoço típico, Tramontina e malharias de Nova Petrópolis. Saída a partir das 6h e volta entre 19h e 22h.</p>
+    <ul class="tips"><li>Promoção até 31/01/27: R$ 399,90 por adulto e R$ 284,90 por criança de 6 a 10 anos. Uma criança de até 5 anos não paga, com dois adultos.</li><li>À parte: taxa de enoturismo de R$ 35 por adulto e as bebidas do almoço.</li><li>Comprado pelo Laçador para 30/12. A G.A confirma o horário de busca.</li><li>Não comparecer invalida o voucher; não há mais remarcação para esta data.</li><li>Leve o voucher no celular. O pacote ainda dá direito a city tours de cortesia.</li></ul>
+    <p class="where">Busca no apartamento · G.A Turismo</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Esta%C3%A7%C3%A3o%20Maria%20Fuma%C3%A7a%20Bento%20Gon%C3%A7alves" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn alt" href="https://www.google.com/search?tbm=isch&amp;q=Estação+Maria+Fumaça+Bento+Gonçalves" target="_blank" rel="noopener">Mais fotos</a></div>
+   </div>
+  </article>
+  <article class="pc" id="p-reveillon">
+   <img class="pimg" src="img/capa.jpg" alt="Réveillon em Gramado">
+   <div class="pbody">
+    <p class="kick">Qui 31/12 · 22:30</p>
+    <h3>Réveillon em Gramado</h3>
+    <span class="tag info">Gratuito</span>
+    <p>Festa aberta no centro da cidade, sem ingresso: shows na Rua Coberta a partir das 22h30 e queima de fogos à meia-noite, com a decoração do Natal Luz em volta.</p>
+    <ul class="tips"><li>O local exato dos fogos ainda não tinha sido divulgado; confira na semana.</li><li>Chegue cedo: o centro lota.</li><li>Combinem um ponto de encontro caso o grupo se separe.</li></ul>
+    <p class="where">Rua Coberta · centro de Gramado</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua%20Coberta%20Gramado" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn alt" href="https://www.google.com/search?tbm=isch&amp;q=Rua+Coberta+Gramado" target="_blank" rel="noopener">Mais fotos</a></div>
+   </div>
+  </article>
+  <article class="pc" id="p-centro">
+   <div class="gal"><div class="gi"><img class="pimg" src="img/ruacoberta.jpg" alt="Centro de Gramado"></div><div class="gi"><img class="pimg" src="img/avenida.jpg" alt="Centro de Gramado"></div><div class="gi"><img class="pimg" src="img/igreja.jpg" alt="Centro de Gramado"></div><div class="gi"><img class="pimg" src="img/portico.jpg" alt="Centro de Gramado"></div><div class="gi"><img class="pimg" src="img/chocolate.jpg" alt="Centro de Gramado"></div></div><p class="gn">5 fotos · deslize para o lado</p>
+   <div class="pbody">
+    <p class="kick">Seg 28/12 e Sex 01/01</p>
+    <h3>Centro de Gramado</h3>
+    <span class="tag info">Livre</span>
+    <p>Rua Coberta, Praça Major Nicoletti, Rua Torta, Igreja São Pedro e as chocolaterias, tudo a pé a partir do apartamento.</p>
+    <ul class="tips"><li>No Natal Luz, a decoração fica acesa todas as noites.</li><li>Bagagem só de mão na volta: deixe espaço para os chocolates.</li></ul>
+    <p class="where">Rua Coberta · Av. Borges de Medeiros</p>
+    <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua%20Coberta%20Gramado" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn alt" href="https://www.google.com/search?tbm=isch&amp;q=Rua+Coberta+Gramado" target="_blank" rel="noopener">Mais fotos</a></div>
+   </div>
+  </article></div></div>
+</section>
+
+<style>
+.rgrid{display:grid;gap:14px}
+.rc{background:var(--card);border-radius:20px;padding:18px}.rc h3{font-size:22px;margin-bottom:6px}.rc p{margin:6px 0}
+.rc.warn{background:var(--gold);color:#2a1d00}.rc.warn .kick{color:#5c4300}
+.flt{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:10px}
+.flt b{font:800 26px var(--fd)}.flt span{text-align:center;font-weight:700;border-bottom:2px dashed var(--line);padding-bottom:4px}
+.fd{color:var(--soft);font-size:14px}.note{font-size:14px;color:var(--soft)}
+.okl,.pend{list-style:none;margin:6px 0 0;padding:0}
+.okl li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line)}
+.okl li::before{content:"✓";position:absolute;left:4px;color:var(--pine);font-weight:800}
+.pend li{padding:9px 0;border-bottom:1px solid rgba(0,0,0,.12)}.pend b{display:block}.pend span{font-size:14px}
+.cred{margin:22px 0 6px;color:var(--soft);font-size:14px}.cred summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.ver{color:var(--soft);font-size:13px}
+</style>
+
+<section class="view" id="reservas">
+ <div class="wrap"><h1 class="vt">Reservas e infos</h1>
+  <div class="rgrid">
+   <div class="rc">
+    <p class="kick">Voos · Gol · ida e volta</p>
+    <div class="flt"><b>14:25</b><span>CGH → CXJ</span><b>16:00</b></div><p class="fd">Segunda, 28/12 · voo G3 1244 · direto · 1h35</p>
+    <div class="flt"><b>16:40</b><span>CXJ → CGH</span><b>18:20</b></div><p class="fd">Sexta, 01/01 · voo G3 1245 · direto · 1h30</p>
+    <p class="note">Tarifa com bagagem de mão; bagagem despachada é cobrada à parte.</p>
+   </div>
+   <div class="rc">
+    <p class="kick">Hospedagem · 4 noites</p>
+    <h3>Apartamento no centro de Gramado</h3>
+    <p>3 quartos, 5 camas e 2 banheiros e meio, perto do centro de Gramado.</p>
+    <p>Check-in 28/12 · check-out 01/01</p>
+    <a class="btn" href="https://www.airbnb.com.br/rooms/1272447795274912247" target="_blank" rel="noopener">Ver no Airbnb</a>
+   </div>
+   <div class="rc">
+    <p class="kick">Já garantidos</p>
+    <ul class="okl"><li>Grande Desfile de Natal · 31/12 às 20:00</li><li>Pizzaria Cara de Mau · 28/12 às 21:30</li><li>Noite Gaúcha na Garfo e Bombacha · 29/12, com transfer</li><li>Tour Uva e Vinho com Maria Fumaça · 30/12</li><li>Transfer aeroporto ida e volta · H Turismo Gramado (Spin com reboque)</li><li>Tour Canela privativo · 31/12 · Spin + ingressos Skyglass (4 com Abusado) e Parque do Caracol</li><li>Passagens de todos, inclusive da vó</li><li>Airbnb</li></ul>
+   </div>
+   <div class="rc warn">
+    <p class="kick">Ainda falta</p>
+    <ul class="pend"><li><b>Decidir sobre Snowland e Mini Mundo</b><span>Comprar online costuma sair mais barato</span></li></ul>
+   </div>
+  </div>
+  <details class="cred"><summary>Créditos das fotos</summary><ul><li>capa: Larissa Fraga · CC BY 3.0 · Wikimedia Commons</li><li>portico: Franklin Samir · CC BY 2.0 · Wikimedia Commons</li><li>ruacoberta: Leandro Neumann Ciuffo · CC BY 2.0 · Wikimedia Commons</li><li>snowland: Renato Soares/MTur · Domínio público · Wikimedia Commons</li><li>minimundo: Érico · CC BY-SA 4.0 · Wikimedia Commons</li><li>desfile: Rosanetur · CC BY 2.0 · Flickr</li><li>desfile-b: Rosanetur · CC BY 2.0 · Flickr</li><li>desfile-c: Rosanetur · CC BY 2.0 · Flickr</li><li>garfo: Carlos Varela · CC BY 2.0 · Flickr</li><li>garfo-b: Carlos Varela · CC BY 2.0 · Flickr</li><li>garfo-c: Carlos Varela · CC BY 2.0 · Flickr</li><li>caradimau: foto enviada pelo Guilherme</li><li>garfo-show: foto enviada pelo Guilherme</li><li>loco: Martin Thurnherr · CC BY-SA 4.0 · Wikimedia Commons</li><li>ferradura: Larissa Fraga · CC BY 3.0 · Wikimedia Commons</li><li>caracol: Rodrigo Argenton · CC BY-SA 4.0 · Wikimedia Commons</li><li>catedral: Rosanetur · CC BY 2.0 · Wikimedia Commons</li><li>trem: Renato Soares/MTur · Domínio público · Wikimedia Commons</li><li>estacao: Ricardo Melo Araujo · CC BY-SA 4.0 · Wikimedia Commons</li><li>chocolate: Eduardo P · CC BY-SA 3.0 · Wikimedia Commons</li><li>avenida: Fronteira · CC BY-SA 4.0 · Wikimedia Commons</li><li>igreja: Abtessari · Domínio público · Wikimedia Commons</li><li>lagonegro: Yeuxpapilon · CC BY-SA 4.0 · Wikimedia Commons</li><li>fogos: Alex Rocha/PMPA · Atribuição · Wikimedia Commons</li></ul></details>
+  <p class="ver">Versão 3.4 · 21/12/2026</p>
+ </div>
+</section>
+
+<style>
+.lead{color:var(--soft);margin:0 0 16px}
+.mgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.mg{background:var(--card);border-radius:18px;padding:16px}.mg h3{font-size:19px;margin-bottom:6px;color:var(--red)}
+.mg ul{list-style:none;margin:0;padding:0}
+.mg label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.mg input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.mg input:checked+span{text-decoration:line-through;color:var(--soft)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--red2);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:rgba(255,255,255,.78);font-size:12px;font-weight:700;padding:6px 0;border-radius:12px;min-height:52px;justify-content:center}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a.on{color:#fff;background:rgba(255,255,255,.14)}.tabbar a.on svg{stroke:var(--gold)}
+</style>
+
+<section class="view" id="mala">
+ <div class="wrap"><h1 class="vt">Mala</h1>
+  <p class="lead">Fim de dezembro na Serra: dias quentes e noites frescas, com chance de chuva. As marcações ficam salvas neste aparelho.</p>
+  <div class="mgrid"><div class="mg"><h3>Roupas</h3><ul><li><label><input type="checkbox" id="m1"><span>Casaco para a noite (mínimas perto de 13 °C)</span></label></li><li><label><input type="checkbox" id="m2"><span>Camisetas para o dia (máximas perto de 27 °C)</span></label></li><li><label><input type="checkbox" id="m3"><span>Meias grossas para o Snowland</span></label></li><li><label><input type="checkbox" id="m4"><span>Muda de roupa seca para depois da neve</span></label></li><li><label><input type="checkbox" id="m5"><span>Roupa para o Réveillon</span></label></li><li><label><input type="checkbox" id="m6"><span>Calçado confortável para caminhar</span></label></li></ul></div><div class="mg"><h3>Documentos</h3><ul><li><label><input type="checkbox" id="m7"><span>Documento com foto de cada adulto</span></label></li><li><label><input type="checkbox" id="m8"><span>Documento da criança</span></label></li><li><label><input type="checkbox" id="m9"><span>Voucher do Airbnb</span></label></li><li><label><input type="checkbox" id="m10"><span>Ingressos do desfile e reserva do Cara de Mau</span></label></li><li><label><input type="checkbox" id="m11"><span>CNH de quem vai dirigir</span></label></li></ul></div><div class="mg"><h3>Saúde e outros</h3><ul><li><label><input type="checkbox" id="m12"><span>Remédios de uso contínuo</span></label></li><li><label><input type="checkbox" id="m13"><span>Protetor solar e guarda-chuva</span></label></li><li><label><input type="checkbox" id="m14"><span>Carregador e bateria extra</span></label></li><li><label><input type="checkbox" id="m15"><span>Sacola para os chocolates</span></label></li></ul></div><div class="mg"><h3>Bagagem de mão</h3><ul><li><label><input type="checkbox" id="m16"><span>Líquidos em frascos de até 100 ml</span></label></li><li><label><input type="checkbox" id="m17"><span>Vinho e espumante comprados não entram na bagagem de mão</span></label></li><li><label><input type="checkbox" id="m18"><span>Conferir o limite de peso da Gol</span></label></li></ul></div></div>
+ </div>
+</section>
+
+<nav class="tabbar" aria-label="Seções">
+ <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+ <a href="#dias" data-v="dias"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Dia a dia</a>
+ <a href="#passeios" data-v="passeios"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Passeios</a>
+ <a href="#reservas" data-v="reservas"><svg viewBox="0 0 24 24"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/></svg>Reservas</a>
+ <a href="#mala" data-v="mala"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg>Mala</a>
+</nav>
+
+<script>
+{
+const S=[{"t": "2026-12-28T08:45", "h": "08:45", "x": "Saída de casa (2 carros)", "d": "Seg 28/12", "id": "d28"}, {"t": "2026-12-28T10:45", "h": "10:45", "x": "Estacionamento Mobiciti CGH", "d": "Seg 28/12", "id": "d28"}, {"t": "2026-12-28T11:15", "h": "11:15", "x": "Terminal de Congonhas e raio-x", "d": "Seg 28/12", "id": "d28"}, {"t": "2026-12-28T11:45", "h": "11:45", "x": "Sala VIP Ambaar Club", "d": "Seg 28/12", "id": "d28"}, {"t": "2026-12-28T13:30", "h": "13:30", "x": "Sair da sala VIP para o portão", "d": "Seg 28/12", "id": "d28"}, {"t": "2026-12-28T14:25", "h": "14:25", "x": "Voo Gol G3 1244 CGH → Caxias do Sul", "d": "Seg 28/12", "id": "d28"}, {"t": "2026-12-28T16:00", "h": "16:00", "x": "Transfer H Turismo até Gramado", "d": "Seg 28/12", "id": "d28"}, {"t": "2026-12-28T18:15", "h": "18:15", "x": "Retirada das chaves no cofre", "d": "Seg 28/12", "id": "d28"}, {"t": "2026-12-28T18:30", "h": "18:30", "x": "Check-in no apartamento", "d": "Seg 28/12", "id": "d28"}, {"t": "2026-12-28T19:30", "h": "19:30", "x": "Passeio a pé pelo centro", "d": "Seg 28/12", "id": "d28"}, {"t": "2026-12-28T21:30", "h": "21:30", "x": "Pizzaria Cara de Mau", "d": "Seg 28/12", "id": "d28"}, {"t": "2026-12-29T09:30", "h": "09:30", "x": "Saída para o Snowland", "d": "Ter 29/12", "id": "d29"}, {"t": "2026-12-29T10:00", "h": "10:00", "x": "Snowland", "d": "Ter 29/12", "id": "d29"}, {"t": "2026-12-29T13:30", "h": "13:30", "x": "Almoço", "d": "Ter 29/12", "id": "d29"}, {"t": "2026-12-29T15:00", "h": "15:00", "x": "Mini Mundo", "d": "Ter 29/12", "id": "d29"}, {"t": "2026-12-29T17:00", "h": "17:00", "x": "Descanso no apartamento", "d": "Ter 29/12", "id": "d29"}, {"t": "2026-12-29T19:30", "h": "19:30", "x": "Busca no apartamento (transfer da casa)", "d": "Ter 29/12", "id": "d29"}, {"t": "2026-12-29T20:00", "h": "20:00", "x": "Jantar na Garfo e Bombacha", "d": "Ter 29/12", "id": "d29"}, {"t": "2026-12-29T21:30", "h": "21:30", "x": "Show da Noite Gaúcha", "d": "Ter 29/12", "id": "d29"}, {"t": "2026-12-29T23:00", "h": "23:00", "x": "Volta para Gramado", "d": "Ter 29/12", "id": "d29"}, {"t": "2026-12-30T06:00", "h": "06:00", "x": "Busca no apartamento", "d": "Qua 30/12", "id": "d30"}, {"t": "2026-12-30T08:00", "h": "Manhã", "x": "Nova Petrópolis e Bento Gonçalves", "d": "Qua 30/12", "id": "d30"}, {"t": "2026-12-30T11:00", "h": "Dia", "x": "Maria Fumaça e Parque Epopeia Italiana", "d": "Qua 30/12", "id": "d30"}, {"t": "2026-12-30T13:00", "h": "Dia", "x": "Almoço típico, vinícola e queijaria", "d": "Qua 30/12", "id": "d30"}, {"t": "2026-12-30T19:00", "h": "19:00", "x": "Volta a Gramado", "d": "Qua 30/12", "id": "d30"}, {"t": "2026-12-31T09:00", "h": "09:00", "x": "Saída para Canela", "d": "Qui 31/12", "id": "d31"}, {"t": "2026-12-31T09:30", "h": "09:30", "x": "Skyglass Canela", "d": "Qui 31/12", "id": "d31"}, {"t": "2026-12-31T11:30", "h": "11:30", "x": "Parque do Caracol", "d": "Qui 31/12", "id": "d31"}, {"t": "2026-12-31T13:00", "h": "13:00", "x": "Almoço no centro de Canela", "d": "Qui 31/12", "id": "d31"}, {"t": "2026-12-31T14:30", "h": "14:30", "x": "Catedral de Pedra", "d": "Qui 31/12", "id": "d31"}, {"t": "2026-12-31T15:30", "h": "15:30", "x": "Volta para Gramado e descanso", "d": "Qui 31/12", "id": "d31"}, {"t": "2026-12-31T19:20", "h": "19:20", "x": "Saída para o Expogramado", "d": "Qui 31/12", "id": "d31"}, {"t": "2026-12-31T20:00", "h": "20:00", "x": "Grande Desfile de Natal", "d": "Qui 31/12", "id": "d31"}, {"t": "2026-12-31T21:15", "h": "21:15", "x": "Caminhada até a Rua Coberta", "d": "Qui 31/12", "id": "d31"}, {"t": "2026-12-31T22:30", "h": "22:30", "x": "Réveillon na Rua Coberta", "d": "Qui 31/12", "id": "d31"}, {"t": "2027-01-01T00:00", "h": "00:00", "x": "Queima de fogos", "d": "Qui 31/12", "id": "d31"}, {"t": "2027-01-01T10:00", "h": "10:00", "x": "Café e última volta no centro", "d": "Sex 01/01", "id": "d01"}, {"t": "2027-01-01T11:00", "h": "11:00", "x": "Check-out", "d": "Sex 01/01", "id": "d01"}, {"t": "2027-01-01T13:30", "h": "13:30", "x": "Busca do transfer H Turismo", "d": "Sex 01/01", "id": "d01"}, {"t": "2027-01-01T16:40", "h": "16:40", "x": "Voo Gol G3 1245 Caxias → CGH", "d": "Sex 01/01", "id": "d01"}, {"t": "2027-01-01T18:40", "h": "18:40", "x": "Traslado ao Mobiciti e volta para casa", "d": "Sex 01/01", "id": "d01"}];
+const V=["inicio","dias","passeios","reservas","mala"];
+const pad=n=>String(n).padStart(2,"0");
+function view(){const h=location.hash.slice(1);const el=h&&document.getElementById(h);let v="inicio";if(el){const s=el.closest(".view");if(s)v=s.id}
+ document.querySelectorAll(".tabbar a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+ document.querySelectorAll("#dias .dtabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
+ if(!el||el.classList.contains("view"))scrollTo(0,0);}
+addEventListener("hashchange",view);view();
+function tick(){const now=new Date();const start=new Date("2026-12-28T14:25:00");const c=document.getElementById("count");
+ const diff=start-now;
+ if(diff>0){const d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4);
+  c.innerHTML=`<div><b>${d}</b><span>dias</span></div><div><b>${h}</b><span>horas</span></div><div><b>${m}</b><span>min</span></div><div style="align-self:center;text-align:left"><span>para o voo</span></div>`;}
+ else if(now<new Date("2027-01-01T18:20:00")){c.innerHTML="<b>Boa viagem!</b>"}else{c.innerHTML="<b>Até a próxima!</b>"}
+ let nx=S.find(s=>new Date(s.t)>now);const n=document.getElementById("now");
+ if(nx){n.innerHTML=`<p class="lbl">${diff>0?"Primeiro compromisso":"Próximo"}</p><p class="nt"><b>${nx.d} · ${nx.h}</b>${nx.x}</p><p class="nt"><a href="#${nx.id}">Ver o dia →</a></p>`}
+ const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+ document.querySelectorAll(".day").forEach((d,i)=>{const on=d.dataset.d===today;document.querySelectorAll(".dchip")[i]?.classList.toggle("today",on)});
+ document.querySelectorAll(".it").forEach(li=>{const t=new Date(li.dataset.t);li.classList.toggle("past",t<now&&t.toDateString()===now.toDateString());li.classList.toggle("now-on",nx&&li.dataset.t===nx.t)});
+}
+tick();setInterval(tick,30000);
+let st={};try{st=JSON.parse(localStorage.getItem("gramado-mala")||"{}")}catch(e){}
+document.querySelectorAll(".mg input").forEach(i=>{i.checked=!!st[i.id];i.addEventListener("change",()=>{st[i.id]=i.checked;try{localStorage.setItem("gramado-mala",JSON.stringify(st))}catch(e){}})});
+}
+</script>
+</body>
+</html>
